@@ -68,6 +68,8 @@ public class Main {
                     break;
 
                 case 3:
+
+                    Estadisticas.tablaVentas(nombres, ventas, dias, ventasCapturadas);
                     break;
                 case 4:
                     break;

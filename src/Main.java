@@ -51,56 +51,21 @@ public class Main {
 
 
                 case 1:
-                    key.nextLine(); // Limpiar el búfer
-
-                    for (int i = 0; i < nombres.length; i++) {
-
-                        System.out.println("Ingresa nombre del producto #" + (i + 1) + ":");
-                        nombres[i] = key.nextLine();
-
-                        do {
-                            System.out.println("Ingresa el precio de: " + nombres[i] + ":");
-                            precios[i] = key.nextDouble();
-                            if (precios[i] <= 0) {
-                                System.out.println("El precio debe ser mayor a 0.");
-                            }
-                        } while (precios[i] <= 0);
-
-                        key.nextLine();
-                    }
+                    Registro.registrarProductos(key, nombres, precios);
 
                     productosRegistrados = true;
                     ventasCapturadas = false;
-
-                    System.out.println("Productos registrados correctamente");
                     break;
-
 
                 case 2:
-                    if (productosRegistrados == true) {
 
-                        for (int i = 0; i < nombres.length; i++) {
-                            for (int j = 0; j < dias.length; j++) {
-                                do {
-                                    System.out.println("Ingrese las ventas de " + nombres[i] + ", dia " + dias[j]);
-                                    ventas[i][j] = key.nextInt();
-
-                                    if (ventas[i][j] < 0) {
-                                        System.out.println("Las unidades no pueden ser negativas");
-                                    }
-
-                                } while (ventas[i][j] < 0);
-                            }
-                        }
-                        
+                    if (productosRegistrados) {
+                        Registro.capturarVentas(key, nombres, dias, ventas);
                         ventasCapturadas = true;
-                        System.out.println("Ventas capturadas correctamente.");
-
                     } else {
-                        System.out.println("Primero debes registrar los productos.");
+                        System.out.println("Primero debes registrar los productos");
                     }
                     break;
-
 
                 case 3:
                     break;

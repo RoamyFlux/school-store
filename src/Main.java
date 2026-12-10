@@ -17,7 +17,7 @@ public class Main {
         };
 
         do {
-            System.out.println("Ingresa la cantidad de productos:");
+            System.out.println("Ingresa la cantidad de productos diferentes que vende la tienda:");
             cantidadProductos = key.nextInt();
 
             if (cantidadProductos < 3) {

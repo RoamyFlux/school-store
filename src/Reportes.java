@@ -1,6 +1,6 @@
 public class Reportes {
     static void tablaVentas(String[] nombres, int[][] ventas, String[] dias, boolean ventasCapturadas) {
-        System.out.println("\tTabla de ventas");
+        System.out.println("---Tabla de ventas---");
 
         if (!ventasCapturadas) {
             System.out.println("Primero debes capturar las ventas");
@@ -17,11 +17,10 @@ public class Reportes {
         System.out.println("\n");
     }
     static void reporteVentas(String[] nombres, double[] precios, int[][] ventas, String[] dias, boolean ventasCapturadas) {
+        System.out.println("---Reporte de ventas---");
         if (!ventasCapturadas) {
             System.out.println("Primero debes capturar las ventas");
         }else {
-            System.out.println("---Reporte de ventas---");
-
             for (int i=0; i<nombres.length; i++) {
                 int totalUnidades = 0;
 
@@ -36,11 +35,11 @@ public class Reportes {
         System.out.println("\n");
     }
     static void unidadesVendidasPorDia(String[] nombres, int[][] ventas, String[] dias, boolean ventasCapturadas) {
+        System.out.println("---Unidades vendidas por dia---");
+        
         if (!ventasCapturadas) {
             System.out.println("Primero debes capturar las ventas");
         }else {
-            System.out.println("\tUnidades vendidas por dia");
-
             for (int i=0; i<dias.length; i++) {
                 int totalUnidades = 0;
 

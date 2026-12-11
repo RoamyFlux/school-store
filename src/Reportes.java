@@ -32,5 +32,18 @@ public class Reportes {
             }
         }
     }
-
+    public static void unidadesPorDia(String[] dias, int[][] ventas, boolean ventasCapturadas) {
+        // Sumar verticalmente: cada columna representa un día.
+        if (!ventasCapturadas) {
+            System.out.println("Primero debes capturar las ventas");
+        } else {
+            for (int jDiasC = 0; jDiasC < dias.length; jDiasC++) {
+                int totalDia = 0;  
+                for(int iProductosF = 0; iProductosF < ventas.length; iProductosF++) {
+                    totalDia = totalDia + ventas[iProductosF][jDiasC];
+                }
+                System.out.println(dias[jDiasC] + ": " + totalDia + " unidades.");
+            }
+        }
+    }
 }

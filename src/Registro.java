@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public class Registro {
-    static void registrarProductos(Scanner key, String[] nombres, double[] precios) {
+    public static void registrarProductos(Scanner key, String[] nombres, double[] precios) {
         key.nextLine(); // Limpiar el búfer
 
         for (int i = 0; i < nombres.length; i++) {
@@ -27,7 +27,7 @@ public class Registro {
     }
 
 
-    static void capturarVentas(Scanner key, String[] nombres, String[] dias, int[][] ventas) {
+    public static void capturarVentas(Scanner key, String[] nombres, String[] dias, int[][] ventas) {
         for (int i = 0; i < nombres.length; i++) {
             for (int j = 0; j < dias.length; j++) {
                 do {

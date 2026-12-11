@@ -78,8 +78,10 @@ public class Main {
                     break;
 
                 case 5:
+
+                    Reportes.unidadesVendidasPorDia(nombres, ventas, dias, ventasCapturadas);
                     break;
-                    
+
                 case 6:
                     break;
                 case 7:

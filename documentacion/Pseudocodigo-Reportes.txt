@@ -1,3 +1,4 @@
+Algoritmo school-store
   Si opcion=3 Entonces
     Imprimir "---Tabla de ventas---"
 
@@ -48,3 +49,4 @@
         Imprimir dias[i] + "\t\t" + totalUnidades
       FinPara
   FinSi
+FinAlgoritmo

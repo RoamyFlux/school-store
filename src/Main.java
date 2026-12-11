@@ -47,8 +47,8 @@ public class Main {
 
             switch (opcion) {
                 case 0:
+                    System.out.println("Saliendo del programa...");
                     break;
-
 
                 case 1:
                     Registro.registrarProductos(key, nombres, precios);
@@ -68,11 +68,18 @@ public class Main {
                     break;
 
                 case 3:
+
+                    Reportes.tablaVentas(nombres, ventas, dias, ventasCapturadas);
                     break;
+
                 case 4:
+
+                    Reportes.reporteVentas(nombres, precios, ventas, dias, ventasCapturadas);
                     break;
+
                 case 5:
                     break;
+                    
                 case 6:
                     break;
                 case 7:

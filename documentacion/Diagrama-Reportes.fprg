@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value=""/>
+        <attribute name="authors" value="Carlos Erick"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-11 04:34:39 p. m."/>
+        <attribute name="created" value="Q2FybG9zIEVyaWNrO0xBUFRPUC1CNkJMSlI3QjsyMDI2LTEyLTExOzA0OjA5OjU2IHAuIG0uOzM2NTc="/>
+        <attribute name="edited" value="Q2FybG9zIEVyaWNrO0xBUFRPUC1CNkJMSlI3QjsyMDI2LTEyLTExOzA0OjM0OjM5IHAuIG0uOzE7Mzc2NA=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="ventasCapturadas" type="Boolean" array="False" size=""/>
+            <if expression="opcion=3">
+                <then>
+                    <if expression="!ventasCapturadas">
+                        <then>
+                            <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="&quot;---Tabla de ventas---&quot;" newline="True"/>
+                            <for variable="i" start="0" end="dias" direction="inc" step="1">
+                                <output expression="dias[i] + &quot;\t&quot;" newline="True"/>
+                            </for>
+                            <for variable="i" start="0" end="nombres" direction="inc" step="1">
+                                <output expression="nombre[i] + &quot;\t&quot;" newline="True"/>
+                                <for variable="j" start="0" end="ventas[i]" direction="inc" step="1">
+                                    <output expression="ventas[i][j]" newline="True"/>
+                                </for>
+                            </for>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <if expression="opcion=4">
+                        <then>
+                            <if expression="!ventasCapturadas">
+                                <then>
+                                    <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;---Reporte ventas&quot;" newline="True"/>
+                                    <for variable="i" start="0" end="nombres" direction="inc" step="1">
+                                        <declare name="totalUnidades" type="Integer" array="False" size=""/>
+                                        <for variable="j" start="0" end="dias" direction="inc" step="1">
+                                            <assign variable="totalUnidades" expression="totalUnidades + ventas[i][j]"/>
+                                        </for>
+                                        <declare name="ingreso" type="Real" array="False" size=""/>
+                                        <assign variable="ingreso" expression="totalUnidades * precios[i]"/>
+                                        <output expression="nombres[i] + &quot;\t&quot; + totalUnidades + &quot;\t&quot; + ingreso" newline="True"/>
+                                    </for>
+                                </else>
+                            </if>
+                        </then>
+                        <else>
+                            <if expression="opcion=5">
+                                <then>
+                                    <if expression="!ventasCapturadas">
+                                        <then>
+                                            <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True"/>
+                                        </then>
+                                        <else>
+                                            <output expression="&quot;---Tabla de ventas---&quot;" newline="True"/>
+                                            <for variable="i" start="0" end="dias" direction="inc" step="1">
+                                                <declare name="totalUnidades" type="Integer" array="False" size=""/>
+                                                <for variable="j" start="0" end="nombres" direction="inc" step="1">
+                                                    <assign variable="totalUnidades" expression="totalUnidades + ventas[i][j]"/>
+                                                </for>
+                                                <output expression="dias[i] + &quot;\t\t&quot; + totalUnidades" newline="True"/>
+                                            </for>
+                                        </else>
+                                    </if>
+                                </then>
+                                <else/>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

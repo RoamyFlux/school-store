@@ -1,0 +1,52 @@
+Algoritmo school-store
+  Si opcion=3 Entonces
+    Imprimir "---Tabla de ventas---"
+
+    Si !ventasCapturadas Entonces
+      Imprimir "Primero debes capturar las ventas"
+    FinSi
+    SiNo
+      Para i = 0 Hasta i<tamaño dias Con Paso 1 Hacer
+        Imprimir dias[i] + "\t"
+      FinPara
+      Para i = 0 Hasta i<tamaño nombres Con Paso 1 Hacer
+        Imprimir nombre[i] + "\t"
+        Para j = 0 Hasta j<tamaño ventas[i] Con Paso 1 Hacer
+          Imprimir ventas[i][j]
+        FinPara
+      FinPara
+  FinSi
+
+    Si opcion=4 Entonces
+    Imprimir "---Reporte ventas---"
+
+    Si !ventasCapturadas Entonces
+      Imprimir "Primero debes capturar las ventas"
+    FinSi
+    SiNo
+      Para i = 0 Hasta i<tamaño nombres Con Paso 1 Hacer
+        Definir totalUnidades = 0
+        Para j = 0 Hasta j<tamaño dias Con Paso 1 Hacer
+          totalUnidades += ventas[i][j]
+        FinPara
+        Definir ingreso = totalUnidades * precios[i]
+        Imprimir nombres[i] + "\t" + totalUnidades + "\t" + ingreso
+      FinPara
+  FinSi
+
+    Si opcion=5 Entonces
+    Imprimir "---Unidades vendidas por dia---"
+
+    Si !ventasCapturadas Entonces
+      Imprimir "Primero debes capturar las ventas"
+    FinSi
+    SiNo
+      Para i = 0 Hasta i<tamaño dias Con Paso 1 Hacer
+        Definir totalUnidades = 0
+        Para j = 0 Hasta j<tamaño nombres Con Paso 1 Hacer
+          totalUnidades += ventas[i][j]
+        FinPara
+        Imprimir dias[i] + "\t\t" + totalUnidades
+      FinPara
+  FinSi
+FinAlgoritmo

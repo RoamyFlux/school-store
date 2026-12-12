@@ -79,9 +79,9 @@ public class Main {
 
                 case 5:
 
-                Reportes.unidadesPorDia(dias, ventas, ventasCapturadas);
+                    Reportes.unidadesVendidasPorDia(nombres, ventas, dias, ventasCapturadas);
                     break;
-                    
+
                 case 6:
                     break;
                 case 7:

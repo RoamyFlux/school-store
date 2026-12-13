@@ -52,4 +52,58 @@ public class Reportes {
         }
         System.out.println("\n");
     }
+    public static void productoYDiaMasVentas(String[] nombres, int[][] ventas, String[] dias, boolean ventasCapturadas) {
+        if (!ventasCapturadas) {
+            System.out.println("Primero debes capturar las ventas");
+        } else {
+            int mayorTotalProducto = 0;
+            int indiceProductoMayor = 0;
+            for (int iProductosF = 0; iProductosF < ventas.length; iProductosF++) {
+                int totalProducto = 0;
+                for (int jDiasC = 0; jDiasC < ventas[iProductosF].length; jDiasC++) {
+                    totalProducto = totalProducto + ventas[iProductosF][jDiasC];
+                }
+                if (totalProducto > mayorTotalProducto) {
+                    mayorTotalProducto = totalProducto;
+                    indiceProductoMayor = iProductosF;
+                }
+            }
+            System.out.println("Producto más vendido " + nombres[indiceProductoMayor] + " con " + mayorTotalProducto + " unidades.");
+            int mayorTotalDia = 0;
+            int indiceDiaMayor = 0;
+            for (int jDiasC = 0; jDiasC < dias.length; jDiasC++){
+                int totalDia = 0;
+                for(int iProductosF = 0; iProductosF < ventas.length; iProductosF++){
+                    totalDia = totalDia + ventas[iProductosF][jDiasC];
+                }
+                if (totalDia > mayorTotalDia) {
+                    mayorTotalDia = totalDia;
+                    indiceDiaMayor = jDiasC;
+                }
+            }
+            System.out.println("Día con más ventas " + dias[indiceDiaMayor] + " con " + mayorTotalDia + " unidades.");
+        }
+    }
+    public static void ingresoTotalClasificacion(double[] precios, int[][] ventas, boolean ventasCapturadas) {
+        if (!ventasCapturadas) {
+            System.out.println("Primero debes capturar las ventas");
+        } else {
+            double ingresoTotal = 0;
+            for (int iProductosF = 0; iProductosF < ventas.length; iProductosF++) {
+                for (int jDiasC = 0; jDiasC < ventas[iProductosF].length; jDiasC++) {
+                    ingresoTotal = ingresoTotal + ventas[iProductosF][jDiasC] * precios[iProductosF];
+                }
+            }
+            String clasificacion;
+            if (ingresoTotal >= 1000){
+                clasificacion = "Excelente";
+            } else if (ingresoTotal >= 500 && ingresoTotal < 1000) {
+                clasificacion = "Buena";
+            } else {
+                clasificacion = "Regular";
+            }
+            System.out.println("Ingreso total: $" + ingresoTotal);
+            System.out.println("Clasificación: " + clasificacion);
+        }
+    }
 }

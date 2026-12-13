@@ -83,8 +83,12 @@ public class Main {
                     break;
 
                 case 6:
+
+                    Reportes.productoYDiaMasVentas(nombres, ventas, dias, ventasCapturadas);
                     break;
                 case 7:
+
+                    Reportes.ingresoTotalClasificacion(precios, ventas, ventasCapturadas);
                     break;
                 default:
                     System.out.println("Opcion invalida");

@@ -2,13 +2,14 @@ import java.util.Scanner;
 
 public class Registro {
     public static void registrarProductos(Scanner key, String[] nombres, double[] precios) {
-        key.nextLine(); // Limpiar el búfer
+        key.nextLine(); // Consume el salto de línea que dejó la opción del menú.
 
         for (int i = 0; i < nombres.length; i++) {
 
         System.out.println("Ingresa nombre del producto #" + (i + 1) + ":");
         nombres[i] = key.nextLine();
 
+        // Vuelve a pedir el precio si es cero o negativo.
         do {
             System.out.println("Ingresa el precio de: " + nombres[i] + ":");
             precios[i] = key.nextDouble();
@@ -28,8 +29,10 @@ public class Registro {
 
 
     public static void capturarVentas(Scanner key, String[] nombres, String[] dias, int[][] ventas) {
+        // Recorre los cinco días de cada producto.
         for (int i = 0; i < nombres.length; i++) {
             for (int j = 0; j < dias.length; j++) {
+                // El cero es válido y significa que no hubo ventas.
                 do {
                     System.out.println("Ingrese las ventas de " + nombres[i] + ", dia " + dias[j]);
                     ventas[i][j] = key.nextInt();

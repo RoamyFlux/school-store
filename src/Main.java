@@ -1,4 +1,4 @@
-// Aqui irá todo el codigo de los menús
+// Menú principal de la tienda escolar.
 
 import java.util.Scanner;
 
@@ -8,6 +8,7 @@ public class Main {
 
         int opcion, cantidadProductos;
 
+        // Estas banderas indican si ya hay productos y ventas capturadas.
         boolean productosRegistrados = false;
         boolean ventasCapturadas = false;
 
@@ -16,6 +17,7 @@ public class Main {
             "Jueves", "Viernes"
         };
 
+        // Pide la cantidad hasta que sea de al menos tres productos.
         do {
             System.out.println("Ingresa la cantidad de productos diferentes que vende la tienda:");
             cantidadProductos = key.nextInt();
@@ -28,8 +30,10 @@ public class Main {
 
         String[] nombres = new String[cantidadProductos];
         double[] precios = new double[cantidadProductos];
+        // En la matriz, cada fila es un producto y cada columna es un día.
         int[][] ventas = new int[cantidadProductos][dias.length];
 
+        // Repite el menú hasta que se elige la opción 0.
         do {
             System.out.println("--- Menu ---");
 
@@ -54,6 +58,7 @@ public class Main {
                     Registro.registrarProductos(key, nombres, precios);
 
                     productosRegistrados = true;
+                    // Al registrar otra vez, toca volver a capturar las ventas.
                     ventasCapturadas = false;
                     break;
 

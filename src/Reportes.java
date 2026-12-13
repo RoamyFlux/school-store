@@ -1,4 +1,5 @@
 public class Reportes {
+    // Muestra las unidades de cada producto por día.
     public static void tablaVentas(String[] nombres, int[][] ventas, String[] dias, boolean ventasCapturadas) {
         System.out.println("---Tabla de ventas---");
 
@@ -28,12 +29,14 @@ public class Reportes {
                     totalUnidades += ventas[i][j];
                 }
 
+                // Multiplica las unidades vendidas por el precio del producto.
                 double ingreso = (double) totalUnidades * precios[i];
                 System.out.println(nombres[i] + "\t" + totalUnidades + "\t" + ingreso);
             }
         }
         System.out.println("\n");
     }
+    // Suma las unidades de todos los productos para cada día.
     static void unidadesVendidasPorDia(String[] nombres, int[][] ventas, String[] dias, boolean ventasCapturadas) {
         System.out.println("---Unidades vendidas por dia---");
         
@@ -56,6 +59,7 @@ public class Reportes {
         if (!ventasCapturadas) {
             System.out.println("Primero debes capturar las ventas");
         } else {
+            // Suma cada fila para encontrar el producto más vendido.
             int mayorTotalProducto = 0;
             int indiceProductoMayor = 0;
             for (int iProductosF = 0; iProductosF < ventas.length; iProductosF++) {
@@ -69,6 +73,7 @@ public class Reportes {
                 }
             }
             System.out.println("Producto más vendido " + nombres[indiceProductoMayor] + " con " + mayorTotalProducto + " unidades.");
+            // Suma cada columna para encontrar el día con más ventas.
             int mayorTotalDia = 0;
             int indiceDiaMayor = 0;
             for (int jDiasC = 0; jDiasC < dias.length; jDiasC++){
@@ -88,12 +93,14 @@ public class Reportes {
         if (!ventasCapturadas) {
             System.out.println("Primero debes capturar las ventas");
         } else {
+            // Suma el ingreso de todos los productos y días.
             double ingresoTotal = 0;
             for (int iProductosF = 0; iProductosF < ventas.length; iProductosF++) {
                 for (int jDiasC = 0; jDiasC < ventas[iProductosF].length; jDiasC++) {
                     ingresoTotal = ingresoTotal + ventas[iProductosF][jDiasC] * precios[iProductosF];
                 }
             }
+            // La clasificación depende del ingreso total.
             String clasificacion;
             if (ingresoTotal >= 1000){
                 clasificacion = "Excelente";

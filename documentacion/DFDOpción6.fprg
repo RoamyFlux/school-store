@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="DFDOpci&#243;n6"/>
+        <attribute name="authors" value="saula"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-12 09:02:36 p. m."/>
+        <attribute name="created" value="c2F1bGE7VERHTVhFU1BFQ0lBTDEyOzIwMjYtMTItMTI7MDg6MTU6MTggcC4gbS47MzA3NA=="/>
+        <attribute name="edited" value="c2F1bGE7VERHTVhFU1BFQ0lBTDEyOzIwMjYtMTItMTI7MDk6MDI6MzYgcC4gbS47MzszMTgx"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <if expression="not ventasCapturadas">
+                <then>
+                    <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True"/>
+                </then>
+                <else>
+                    <declare name="mayorTotalProducto, indiceProductoMayor, totalProducto, mayorTotalDia, indiceDiaMayor, totalDia" type="Integer" array="False" size=""/>
+                    <assign variable="mayorTotalProducto" expression="0"/>
+                    <assign variable="indiceProductoMayor" expression="0"/>
+                    <for variable="iProductosF" start="0" end="Size(nombres) - 1" direction="inc" step="1">
+                        <assign variable="totalProducto" expression="0"/>
+                        <for variable="jDiasC" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                            <assign variable="totalProducto" expression="totalProducto + ventaDelProductoActualEnElDiaActual"/>
+                        </for>
+                        <if expression="totalProducto &gt; mayorTotalProducto">
+                            <then>
+                                <assign variable="mayorTotalProducto" expression="totalProducto"/>
+                                <assign variable="indiceProductoMayor" expression="iProductosF"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </for>
+                    <output expression="&quot;Mostrar producto m&#225;s vendido y mayorTotalproducto&quot;" newline="True"/>
+                    <assign variable="mayorTotalDia" expression="0"/>
+                    <assign variable="indiceDiaMayor" expression="0"/>
+                    <for variable="jDiasC" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                        <assign variable="totalDia" expression="0"/>
+                        <for variable="iProductosF" start="0" end="Size(nombres) - 1" direction="inc" step="1">
+                            <assign variable="totalDia" expression="totalDia + ventaDelProductoActualEnElDiaActual"/>
+                        </for>
+                        <if expression="totalDia &gt; mayorTotalDia">
+                            <then>
+                                <assign variable="mayorTotalDia" expression="totalDia"/>
+                                <assign variable="indiceDiaMayor" expression="jDiasC"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </for>
+                    <output expression="&quot;Mostrar d&#237;a con m&#225;s ventas y mayorTotalDia&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

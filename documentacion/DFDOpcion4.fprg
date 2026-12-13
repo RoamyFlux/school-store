@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="School Store - Opcion 4" />
+        <attribute name="authors" value="" />
+        <attribute name="about" value="Reporte por producto: unidades e ingreso. Main contiene datos de ejemplo; ReporteVentas contiene el algoritmo. La matriz Java se representa con un vector por filas." />
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters />
+        <body>
+            <declare name="nombres" type="String" array="True" size="3" />
+            <declare name="precios" type="Real" array="True" size="3" />
+            <declare name="dias" type="String" array="True" size="5" />
+            <declare name="ventas" type="Integer" array="True" size="15" />
+            <declare name="ventasCapturadas" type="Boolean" array="False" size="" />
+            <assign variable="ventasCapturadas" expression="true" />
+            <assign variable="nombres[0]" expression="&quot;Galletas&quot;" />
+            <assign variable="nombres[1]" expression="&quot;Jugo&quot;" />
+            <assign variable="nombres[2]" expression="&quot;Torta&quot;" />
+            <assign variable="precios[0]" expression="10" />
+            <assign variable="precios[1]" expression="15" />
+            <assign variable="precios[2]" expression="30" />
+            <assign variable="dias[0]" expression="&quot;Lunes&quot;" />
+            <assign variable="dias[1]" expression="&quot;Martes&quot;" />
+            <assign variable="dias[2]" expression="&quot;Miercoles&quot;" />
+            <assign variable="dias[3]" expression="&quot;Jueves&quot;" />
+            <assign variable="dias[4]" expression="&quot;Viernes&quot;" />
+            <assign variable="ventas[0]" expression="5" />
+            <assign variable="ventas[1]" expression="3" />
+            <assign variable="ventas[2]" expression="4" />
+            <assign variable="ventas[3]" expression="6" />
+            <assign variable="ventas[4]" expression="2" />
+            <assign variable="ventas[5]" expression="2" />
+            <assign variable="ventas[6]" expression="6" />
+            <assign variable="ventas[7]" expression="1" />
+            <assign variable="ventas[8]" expression="3" />
+            <assign variable="ventas[9]" expression="4" />
+            <assign variable="ventas[10]" expression="3" />
+            <assign variable="ventas[11]" expression="2" />
+            <assign variable="ventas[12]" expression="5" />
+            <assign variable="ventas[13]" expression="1" />
+            <assign variable="ventas[14]" expression="4" />
+            <call expression="ReporteVentas(nombres, precios, ventas, dias, ventasCapturadas)" />
+        </body>
+    </function>
+    <function name="ReporteVentas" type="None" variable="">
+        <parameters>
+            <parameter name="nombres" type="String" array="True" />
+            <parameter name="precios" type="Real" array="True" />
+            <parameter name="ventas" type="Integer" array="True" />
+            <parameter name="dias" type="String" array="True" />
+            <parameter name="ventasCapturadas" type="Boolean" array="False" />
+        </parameters>
+        <body>
+            <if expression="not ventasCapturadas">
+                <then>
+                    <output expression="&quot;---Reporte de ventas---&quot;" newline="True" />
+                    <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True" />
+                </then>
+                <else>
+                    <declare name="i" type="Integer" array="False" size="" />
+                    <declare name="j" type="Integer" array="False" size="" />
+                    <declare name="totalUnidades" type="Integer" array="False" size="" />
+                    <declare name="ingreso" type="Real" array="False" size="" />
+                    <for variable="i" start="0" end="Size(nombres) - 1" direction="inc" step="1">
+                        <assign variable="totalUnidades" expression="0" />
+                        <for variable="j" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                            <assign variable="totalUnidades" expression="totalUnidades + ventas[i * Size(dias) + j]" />
+                        </for>
+                        <assign variable="ingreso" expression="totalUnidades * precios[i]" />
+                        <output expression="nombres[i] &amp; &quot; | &quot; &amp; totalUnidades &amp; &quot; | $&quot; &amp; ingreso" newline="True" />
+                    </for>
+                </else>
+            </if>
+            <output expression="&quot;&quot;" newline="True" />
+        </body>
+    </function>
+</flowgorithm>

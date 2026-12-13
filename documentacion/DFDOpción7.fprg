@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="DFDOpci&#243;n7"/>
+        <attribute name="authors" value="saula"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-12 09:44:22 p. m."/>
+        <attribute name="created" value="c2F1bGE7VERHTVhFU1BFQ0lBTDEyOzIwMjYtMTItMTI7MDk6MDQ6MTggcC4gbS47MzA3Mw=="/>
+        <attribute name="edited" value="c2F1bGE7VERHTVhFU1BFQ0lBTDEyOzIwMjYtMTItMTI7MDk6NDQ6MjIgcC4gbS47MjszMTgx"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <if expression="not ventasCapturadas">
+                <then>
+                    <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True"/>
+                </then>
+                <else>
+                    <declare name="clasificacion" type="String" array="False" size=""/>
+                    <declare name="ingresoTotal" type="Real" array="False" size=""/>
+                    <assign variable="ingresoTotal" expression="0"/>
+                    <for variable="iProductosF" start="0" end="Size(nombres) - 1" direction="inc" step="1">
+                        <for variable="jDiasC" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                            <assign variable="ingresoTotal" expression="ingresoTotal + ventaDelProductoActualEnElDiaActual * precioDelProductoActual"/>
+                        </for>
+                    </for>
+                    <if expression="ingresoTotal &gt;= 1000">
+                        <then>
+                            <assign variable="clasificacion" expression="&quot;Excelente&quot;"/>
+                        </then>
+                        <else>
+                            <if expression="ingresoTotal &gt;= 500">
+                                <then>
+                                    <assign variable="clasificacion" expression="&quot;Buena&quot;"/>
+                                </then>
+                                <else>
+                                    <assign variable="clasificacion" expression="&quot;Regular&quot;"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                    <output expression="&quot;Ingreso total: &quot; + ingresoTotal" newline="True"/>
+                    <output expression="&quot;Clasificaci&#243;n: &quot; + clasificacion" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

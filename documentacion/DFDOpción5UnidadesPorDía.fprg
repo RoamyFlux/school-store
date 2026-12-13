@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="DFD_Opcion5_UnidadesPorDia"/>
+        <attribute name="authors" value="saula"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-12 08:12:11 p. m."/>
+        <attribute name="created" value="c2F1bGE7VERHTVhFU1BFQ0lBTDEyOzIwMjYtMTItMTE7MDU6MTQ6MjYgcC4gbS47MzA2OA=="/>
+        <attribute name="edited" value="c2F1bGE7VERHTVhFU1BFQ0lBTDEyOzIwMjYtMTItMTI7MDg6MTI6MTEgcC4gbS47NDszMTc1"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <if expression="not ventasCapturadas">
+                <then>
+                    <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True"/>
+                </then>
+                <else>
+                    <declare name="totalDia" type="Integer" array="False" size=""/>
+                    <for variable="jDiasC" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                        <assign variable="totalDia" expression="0"/>
+                        <for variable="iProductosF" start="0" end="Size(nombres)-1" direction="inc" step="1">
+                            <assign variable="totalDia" expression="totalDia + ventaDelProductoActualEnElDiaActual"/>
+                        </for>
+                        <output expression="&quot;Mostrar d&#237;a actual y totalD&#237;a&quot;" newline="True"/>
+                    </for>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

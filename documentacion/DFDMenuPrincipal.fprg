@@ -1,0 +1,347 @@
+<?xml version='1.0' encoding='utf-8'?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="School Store - Menu principal" />
+        <attribute name="authors" value="" />
+        <attribute name="about" value="Diagrama del menu de Main.java con las opciones 0 a 7. Switch representado con decisiones; ventas en vector por filas." />
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters />
+        <body>
+            <declare name="opcion" type="Integer" array="False" size="" />
+            <declare name="cantidadProductos" type="Integer" array="False" size="" />
+            <declare name="productosRegistrados" type="Boolean" array="False" size="" />
+            <declare name="ventasCapturadas" type="Boolean" array="False" size="" />
+            <declare name="i" type="Integer" array="False" size="" />
+            <declare name="j" type="Integer" array="False" size="" />
+            <assign variable="productosRegistrados" expression="false" />
+            <assign variable="ventasCapturadas" expression="false" />
+            <do expression="cantidadProductos &lt; 3">
+                <output expression="&quot;Ingresa la cantidad de productos diferentes que vende la tienda:&quot;" newline="True" />
+                <input variable="cantidadProductos" />
+                <if expression="cantidadProductos &lt; 3">
+                    <then>
+                        <output expression="&quot;Como minimo deben ser 3 productos a registrar.&quot;" newline="True" />
+                    </then>
+                    <else />
+                </if>
+            </do>
+            <declare name="dias" type="String" array="True" size="5" />
+            <declare name="nombres" type="String" array="True" size="cantidadProductos" />
+            <declare name="precios" type="Real" array="True" size="cantidadProductos" />
+            <declare name="ventas" type="Integer" array="True" size="cantidadProductos * 5" />
+            <assign variable="dias[0]" expression="&quot;Lunes&quot;" />
+            <assign variable="dias[1]" expression="&quot;Martes&quot;" />
+            <assign variable="dias[2]" expression="&quot;Miercoles&quot;" />
+            <assign variable="dias[3]" expression="&quot;Jueves&quot;" />
+            <assign variable="dias[4]" expression="&quot;Viernes&quot;" />
+            <do expression="opcion != 0">
+                <call expression="MostrarMenu()" />
+                <input variable="opcion" />
+                <if expression="opcion = 0">
+                    <then>
+                        <output expression="&quot;Saliendo del programa...&quot;" newline="True" />
+                    </then>
+                    <else>
+                        <if expression="opcion = 1">
+                            <then>
+                                <for variable="i" start="0" end="Size(nombres) - 1" direction="inc" step="1">
+                                    <output expression="&quot;Ingresa nombre del producto #&quot; &amp; (i + 1)" newline="True" />
+                                    <input variable="nombres[i]" />
+                                    <do expression="precios[i] &lt;= 0">
+                                        <output expression="&quot;Ingresa el precio de: &quot; &amp; nombres[i]" newline="True" />
+                                        <input variable="precios[i]" />
+                                        <if expression="precios[i] &lt;= 0">
+                                            <then>
+                                                <output expression="&quot;El precio debe ser mayor a 0.&quot;" newline="True" />
+                                            </then>
+                                            <else />
+                                        </if>
+                                    </do>
+                                </for>
+                                <output expression="&quot;Productos registrados correctamente&quot;" newline="True" />
+                                <assign variable="productosRegistrados" expression="true" />
+                                <assign variable="ventasCapturadas" expression="false" />
+                            </then>
+                            <else>
+                                <if expression="opcion = 2">
+                                    <then>
+                                        <if expression="productosRegistrados">
+                                            <then>
+                                                <for variable="i" start="0" end="Size(nombres) - 1" direction="inc" step="1">
+                                                    <for variable="j" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                                                        <do expression="ventas[i * Size(dias) + j] &lt; 0">
+                                                            <output expression="&quot;Ingrese las ventas de &quot; &amp; nombres[i] &amp; &quot;, dia &quot; &amp; dias[j]" newline="True" />
+                                                            <input variable="ventas[i * Size(dias) + j]" />
+                                                            <if expression="ventas[i * Size(dias) + j] &lt; 0">
+                                                                <then>
+                                                                    <output expression="&quot;Las unidades no pueden ser negativas&quot;" newline="True" />
+                                                                </then>
+                                                                <else />
+                                                            </if>
+                                                        </do>
+                                                    </for>
+                                                </for>
+                                                <assign variable="ventasCapturadas" expression="true" />
+                                            </then>
+                                            <else>
+                                                <output expression="&quot;Primero debes registrar los productos&quot;" newline="True" />
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="opcion = 3">
+                                            <then>
+                                                <call expression="TablaVentas(nombres, ventas, dias, ventasCapturadas)" />
+                                            </then>
+                                            <else>
+                                                <if expression="opcion = 4">
+                                                    <then>
+                                                        <call expression="ReporteVentas(nombres, precios, ventas, dias, ventasCapturadas)" />
+                                                    </then>
+                                                    <else>
+                                                        <if expression="opcion = 5">
+                                                            <then>
+                                                                <call expression="UnidadesVendidasPorDia(nombres, ventas, dias, ventasCapturadas)" />
+                                                            </then>
+                                                            <else>
+                                                                <if expression="opcion = 6">
+                                                                    <then>
+                                                                        <call expression="ProductoYDiaMasVentas(nombres, ventas, dias, ventasCapturadas)" />
+                                                                    </then>
+                                                                    <else>
+                                                                        <if expression="opcion = 7">
+                                                                            <then>
+                                                                                <call expression="IngresoTotalClasificacion(precios, ventas, dias, ventasCapturadas)" />
+                                                                            </then>
+                                                                            <else>
+                                                                                <output expression="&quot;Opcion invalida&quot;" newline="True" />
+                                                                            </else>
+                                                                        </if>
+                                                                    </else>
+                                                                </if>
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </do>
+        </body>
+    </function>
+    <function name="MostrarMenu" type="None" variable="">
+        <parameters />
+        <body>
+            <output expression="&quot;--- Menu ---&quot;" newline="True" />
+            <output expression="&quot;[1] Registrar productos&quot;" newline="True" />
+            <output expression="&quot;[2] Capturar ventas&quot;" newline="True" />
+            <output expression="&quot;[3] Mostrar tabla de ventas&quot;" newline="True" />
+            <output expression="&quot;[4] Reporte por producto&quot;" newline="True" />
+            <output expression="&quot;[5] Unidades vendidas por dia&quot;" newline="True" />
+            <output expression="&quot;[6] Producto y dia con mas ventas&quot;" newline="True" />
+            <output expression="&quot;[7] Ingreso total y clasificacion&quot;" newline="True" />
+            <output expression="&quot;[0] Salir&quot;" newline="True" />
+            <output expression="&quot;Seleccione una opcion:&quot;" newline="True" />
+        </body>
+    </function>
+    <function name="TablaVentas" type="None" variable="">
+        <parameters>
+            <parameter name="nombres" type="String" array="True" />
+            <parameter name="ventas" type="Integer" array="True" />
+            <parameter name="dias" type="String" array="True" />
+            <parameter name="ventasCapturadas" type="Boolean" array="False" />
+        </parameters>
+        <body>
+            <output expression="&quot;---Tabla de ventas---&quot;" newline="True" />
+            <if expression="not ventasCapturadas">
+                <then>
+                    <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True" />
+                </then>
+                <else>
+                    <declare name="i" type="Integer" array="False" size="" />
+                    <declare name="j" type="Integer" array="False" size="" />
+                    <declare name="fila" type="String" array="False" size="" />
+                    <assign variable="fila" expression="&quot;Producto&quot;" />
+                    <for variable="j" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                        <assign variable="fila" expression="fila &amp; &quot; | &quot; &amp; dias[j]" />
+                    </for>
+                    <output expression="fila" newline="True" />
+                    <for variable="i" start="0" end="Size(nombres) - 1" direction="inc" step="1">
+                        <assign variable="fila" expression="nombres[i]" />
+                        <for variable="j" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                            <assign variable="fila" expression="fila &amp; &quot; | &quot; &amp; ventas[i * Size(dias) + j]" />
+                        </for>
+                        <output expression="fila" newline="True" />
+                    </for>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="ReporteVentas" type="None" variable="">
+        <parameters>
+            <parameter name="nombres" type="String" array="True" />
+            <parameter name="precios" type="Real" array="True" />
+            <parameter name="ventas" type="Integer" array="True" />
+            <parameter name="dias" type="String" array="True" />
+            <parameter name="ventasCapturadas" type="Boolean" array="False" />
+        </parameters>
+        <body>
+            <if expression="not ventasCapturadas">
+                <then>
+                    <output expression="&quot;---Reporte de ventas---&quot;" newline="True" />
+                    <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True" />
+                </then>
+                <else>
+                    <declare name="i" type="Integer" array="False" size="" />
+                    <declare name="j" type="Integer" array="False" size="" />
+                    <declare name="totalUnidades" type="Integer" array="False" size="" />
+                    <declare name="ingreso" type="Real" array="False" size="" />
+                    <for variable="i" start="0" end="Size(nombres) - 1" direction="inc" step="1">
+                        <assign variable="totalUnidades" expression="0" />
+                        <for variable="j" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                            <assign variable="totalUnidades" expression="totalUnidades + ventas[i * Size(dias) + j]" />
+                        </for>
+                        <assign variable="ingreso" expression="totalUnidades * precios[i]" />
+                        <output expression="nombres[i] &amp; &quot; | &quot; &amp; totalUnidades &amp; &quot; | $&quot; &amp; ingreso" newline="True" />
+                    </for>
+                </else>
+            </if>
+            <output expression="&quot;&quot;" newline="True" />
+        </body>
+    </function>
+    <function name="UnidadesVendidasPorDia" type="None" variable="">
+        <parameters>
+            <parameter name="nombres" type="String" array="True" />
+            <parameter name="ventas" type="Integer" array="True" />
+            <parameter name="dias" type="String" array="True" />
+            <parameter name="ventasCapturadas" type="Boolean" array="False" />
+        </parameters>
+        <body>
+            <output expression="&quot;---Unidades vendidas por dia---&quot;" newline="True" />
+            <if expression="not ventasCapturadas">
+                <then>
+                    <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True" />
+                </then>
+                <else>
+                    <declare name="i" type="Integer" array="False" size="" />
+                    <declare name="j" type="Integer" array="False" size="" />
+                    <declare name="totalUnidades" type="Integer" array="False" size="" />
+                    <for variable="i" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                        <assign variable="totalUnidades" expression="0" />
+                        <for variable="j" start="0" end="Size(nombres) - 1" direction="inc" step="1">
+                            <assign variable="totalUnidades" expression="totalUnidades + ventas[j * Size(dias) + i]" />
+                        </for>
+                        <output expression="dias[i] &amp; &quot; | &quot; &amp; totalUnidades" newline="True" />
+                    </for>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="ProductoYDiaMasVentas" type="None" variable="">
+        <parameters>
+            <parameter name="nombres" type="String" array="True" />
+            <parameter name="ventas" type="Integer" array="True" />
+            <parameter name="dias" type="String" array="True" />
+            <parameter name="ventasCapturadas" type="Boolean" array="False" />
+        </parameters>
+        <body>
+            <if expression="not ventasCapturadas">
+                <then>
+                    <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True" />
+                </then>
+                <else>
+                    <declare name="iProductosF" type="Integer" array="False" size="" />
+                    <declare name="jDiasC" type="Integer" array="False" size="" />
+                    <declare name="mayorTotalProducto" type="Integer" array="False" size="" />
+                    <declare name="indiceProductoMayor" type="Integer" array="False" size="" />
+                    <declare name="totalProducto" type="Integer" array="False" size="" />
+                    <declare name="mayorTotalDia" type="Integer" array="False" size="" />
+                    <declare name="indiceDiaMayor" type="Integer" array="False" size="" />
+                    <declare name="totalDia" type="Integer" array="False" size="" />
+                    <assign variable="mayorTotalProducto" expression="0" />
+                    <assign variable="indiceProductoMayor" expression="0" />
+                    <for variable="iProductosF" start="0" end="Size(nombres) - 1" direction="inc" step="1">
+                        <assign variable="totalProducto" expression="0" />
+                        <for variable="jDiasC" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                            <assign variable="totalProducto" expression="totalProducto + ventas[iProductosF * Size(dias) + jDiasC]" />
+                        </for>
+                        <if expression="totalProducto &gt; mayorTotalProducto">
+                            <then>
+                                <assign variable="mayorTotalProducto" expression="totalProducto" />
+                                <assign variable="indiceProductoMayor" expression="iProductosF" />
+                            </then>
+                            <else />
+                        </if>
+                    </for>
+                    <output expression="&quot;Producto más vendido &quot; &amp; nombres[indiceProductoMayor] &amp; &quot; con &quot; &amp; mayorTotalProducto &amp; &quot; unidades.&quot;" newline="True" />
+                    <assign variable="mayorTotalDia" expression="0" />
+                    <assign variable="indiceDiaMayor" expression="0" />
+                    <for variable="jDiasC" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                        <assign variable="totalDia" expression="0" />
+                        <for variable="iProductosF" start="0" end="Size(nombres) - 1" direction="inc" step="1">
+                            <assign variable="totalDia" expression="totalDia + ventas[iProductosF * Size(dias) + jDiasC]" />
+                        </for>
+                        <if expression="totalDia &gt; mayorTotalDia">
+                            <then>
+                                <assign variable="mayorTotalDia" expression="totalDia" />
+                                <assign variable="indiceDiaMayor" expression="jDiasC" />
+                            </then>
+                            <else />
+                        </if>
+                    </for>
+                    <output expression="&quot;Día con más ventas &quot; &amp; dias[indiceDiaMayor] &amp; &quot; con &quot; &amp; mayorTotalDia &amp; &quot; unidades.&quot;" newline="True" />
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="IngresoTotalClasificacion" type="None" variable="">
+        <parameters>
+            <parameter name="precios" type="Real" array="True" />
+            <parameter name="ventas" type="Integer" array="True" />
+            <parameter name="dias" type="String" array="True" />
+            <parameter name="ventasCapturadas" type="Boolean" array="False" />
+        </parameters>
+        <body>
+            <if expression="not ventasCapturadas">
+                <then>
+                    <output expression="&quot;Primero debes capturar las ventas&quot;" newline="True" />
+                </then>
+                <else>
+                    <declare name="iProductosF" type="Integer" array="False" size="" />
+                    <declare name="jDiasC" type="Integer" array="False" size="" />
+                    <declare name="ingresoTotal" type="Real" array="False" size="" />
+                    <declare name="clasificacion" type="String" array="False" size="" />
+                    <assign variable="ingresoTotal" expression="0" />
+                    <for variable="iProductosF" start="0" end="Size(precios) - 1" direction="inc" step="1">
+                        <for variable="jDiasC" start="0" end="Size(dias) - 1" direction="inc" step="1">
+                            <assign variable="ingresoTotal" expression="ingresoTotal + ventas[iProductosF * Size(dias) + jDiasC] * precios[iProductosF]" />
+                        </for>
+                    </for>
+                    <if expression="ingresoTotal &gt;= 1000">
+                        <then>
+                            <assign variable="clasificacion" expression="&quot;Excelente&quot;" />
+                        </then>
+                        <else>
+                            <if expression="ingresoTotal &gt;= 500">
+                                <then>
+                                    <assign variable="clasificacion" expression="&quot;Buena&quot;" />
+                                </then>
+                                <else>
+                                    <assign variable="clasificacion" expression="&quot;Regular&quot;" />
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                    <output expression="&quot;Ingreso total: $&quot; &amp; ingresoTotal" newline="True" />
+                    <output expression="&quot;Clasificación: &quot; &amp; clasificacion" newline="True" />
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

@@ -1,52 +1,113 @@
 Algoritmo school-store
-  Si opcion=3 Entonces
+  Si opcion = 3 Entonces
     Imprimir "---Tabla de ventas---"
-
     Si !ventasCapturadas Entonces
       Imprimir "Primero debes capturar las ventas"
-    FinSi
     SiNo
-      Para i = 0 Hasta i<tamaño dias Con Paso 1 Hacer
-        Imprimir dias[i] + "\t"
+      ImprimirSinSaltar "\t"
+      Para i = 0 Hasta tamaño(dias) - 1 Con Paso 1 Hacer
+        ImprimirSinSaltar dias[i] + "\t"
       FinPara
-      Para i = 0 Hasta i<tamaño nombres Con Paso 1 Hacer
-        Imprimir nombre[i] + "\t"
-        Para j = 0 Hasta j<tamaño ventas[i] Con Paso 1 Hacer
-          Imprimir ventas[i][j]
+      Para i = 0 Hasta tamaño(nombres) - 1 Con Paso 1 Hacer
+        Imprimir ""
+        ImprimirSinSaltar nombres[i] + "\t"
+        Para j = 0 Hasta tamaño(ventas[i]) - 1 Con Paso 1 Hacer
+          ImprimirSinSaltar ventas[i][j] + "\t\t"
         FinPara
       FinPara
+    FinSi
+    Imprimir "\n"
   FinSi
 
-    Si opcion=4 Entonces
-    Imprimir "---Reporte ventas---"
-
+  Si opcion = 4 Entonces
     Si !ventasCapturadas Entonces
+      Imprimir "---Reporte de ventas---"
       Imprimir "Primero debes capturar las ventas"
-    FinSi
     SiNo
-      Para i = 0 Hasta i<tamaño nombres Con Paso 1 Hacer
+      Para i = 0 Hasta tamaño(nombres) - 1 Con Paso 1 Hacer
         Definir totalUnidades = 0
-        Para j = 0 Hasta j<tamaño dias Con Paso 1 Hacer
-          totalUnidades += ventas[i][j]
+        Para j = 0 Hasta tamaño(dias) - 1 Con Paso 1 Hacer
+          totalUnidades = totalUnidades + ventas[i][j]
         FinPara
         Definir ingreso = totalUnidades * precios[i]
         Imprimir nombres[i] + "\t" + totalUnidades + "\t" + ingreso
       FinPara
+    FinSi
+    Imprimir "\n"
   FinSi
 
-    Si opcion=5 Entonces
+  Si opcion = 5 Entonces
     Imprimir "---Unidades vendidas por dia---"
-
     Si !ventasCapturadas Entonces
       Imprimir "Primero debes capturar las ventas"
-    FinSi
     SiNo
-      Para i = 0 Hasta i<tamaño dias Con Paso 1 Hacer
+      Para i = 0 Hasta tamaño(dias) - 1 Con Paso 1 Hacer
         Definir totalUnidades = 0
-        Para j = 0 Hasta j<tamaño nombres Con Paso 1 Hacer
-          totalUnidades += ventas[i][j]
+        Para j = 0 Hasta tamaño(nombres) - 1 Con Paso 1 Hacer
+          totalUnidades = totalUnidades + ventas[j][i]
         FinPara
         Imprimir dias[i] + "\t\t" + totalUnidades
       FinPara
+    FinSi
+    Imprimir "\n"
+  FinSi
+
+  Si opcion = 6 Entonces
+    Si !ventasCapturadas Entonces
+      Imprimir "Primero debes capturar las ventas"
+    SiNo
+      Definir mayorTotalProducto = 0
+      Definir indiceProductoMayor = 0
+      Para iProductosF = 0 Hasta tamaño(ventas) - 1 Con Paso 1 Hacer
+        Definir totalProducto = 0
+        Para jDiasC = 0 Hasta tamaño(ventas[iProductosF]) - 1 Con Paso 1 Hacer
+          totalProducto = totalProducto + ventas[iProductosF][jDiasC]
+        FinPara
+        Si totalProducto > mayorTotalProducto Entonces
+          mayorTotalProducto = totalProducto
+          indiceProductoMayor = iProductosF
+        FinSi
+      FinPara
+      Imprimir "Producto más vendido " + nombres[indiceProductoMayor] + " con " + mayorTotalProducto + " unidades."
+
+      Definir mayorTotalDia = 0
+      Definir indiceDiaMayor = 0
+      Para jDiasC = 0 Hasta tamaño(dias) - 1 Con Paso 1 Hacer
+        Definir totalDia = 0
+        Para iProductosF = 0 Hasta tamaño(ventas) - 1 Con Paso 1 Hacer
+          totalDia = totalDia + ventas[iProductosF][jDiasC]
+        FinPara
+        Si totalDia > mayorTotalDia Entonces
+          mayorTotalDia = totalDia
+          indiceDiaMayor = jDiasC
+        FinSi
+      FinPara
+      Imprimir "Día con más ventas " + dias[indiceDiaMayor] + " con " + mayorTotalDia + " unidades."
+    FinSi
+  FinSi
+
+  Si opcion = 7 Entonces
+    Si !ventasCapturadas Entonces
+      Imprimir "Primero debes capturar las ventas"
+    SiNo
+      Definir ingresoTotal = 0.0
+      Para iProductosF = 0 Hasta tamaño(ventas) - 1 Con Paso 1 Hacer
+        Para jDiasC = 0 Hasta tamaño(ventas[iProductosF]) - 1 Con Paso 1 Hacer
+          ingresoTotal = ingresoTotal + ventas[iProductosF][jDiasC] * precios[iProductosF]
+        FinPara
+      FinPara
+      Definir clasificacion Como Cadena
+      Si ingresoTotal >= 1000 Entonces
+        clasificacion = "Excelente"
+      SiNo
+        Si ingresoTotal >= 500 Y ingresoTotal < 1000 Entonces
+          clasificacion = "Buena"
+        SiNo
+          clasificacion = "Regular"
+        FinSi
+      FinSi
+      Imprimir "Ingreso total: $" + ingresoTotal
+      Imprimir "Clasificación: " + clasificacion
+    FinSi
   FinSi
 FinAlgoritmo
